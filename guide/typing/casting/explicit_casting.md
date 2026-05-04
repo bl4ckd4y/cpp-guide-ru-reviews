@@ -62,4 +62,4 @@ char* bytes = reinterpret_cast<char*>(&x);
 
 ## См. также
 
-Отдельных статей только про `const_cast` и `reinterpret_cast` в этом репозитории пока нет; справка: [const_cast](https://en.cppreference.com/w/cpp/language/const_cast), [reinterpret_cast](https://en.cppreference.com/w/cpp/language/reinterpret_cast). См. также [static_cast](./static_cast.md), [dynamic_cast](./dynamic_cast.md).
+[const_cast](./const_cast.md) · [reinterpret_cast](./reinterpret_cast.md) · [static_cast](./static_cast.md) · [dynamic_cast](./dynamic_cast.md) · справка на [cppreference](https://en.cppreference.com/w/cpp/language/explicit_cast).

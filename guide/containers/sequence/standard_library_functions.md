@@ -149,7 +149,7 @@ auto even_doubled = numbers
     | std::views::filter([](int n) { return n % 2 == 0; })
     | std::views::transform([](int n) { return n * 2; });
 
-for (int n : even_doubled)
+for (const auto& n : even_doubled)
     std::cout << n << " ";
 ```
 

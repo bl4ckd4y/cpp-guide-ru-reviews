@@ -27,7 +27,7 @@ std::array an_array = {1, 2, 3, 4}; // Вывод типа std::array<int, 4> (C
 #include <array>
 
 void print_std_array(const std::array<int, 5>& arr) {
-    for (int element : arr)
+    for (const auto& element : arr)
         std::cout << element << " ";
     std::cout << std::endl;
 }

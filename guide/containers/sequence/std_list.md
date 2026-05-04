@@ -33,7 +33,7 @@ int main() {
     std::advance(it, 2);
     myList.insert(it, 15); // {5, 10, 15, 20}
 
-    for (int num : myList)
+    for (const auto& num : myList)
         std::cout << num << ' ';
 }
 ```

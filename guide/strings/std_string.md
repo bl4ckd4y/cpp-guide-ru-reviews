@@ -117,7 +117,8 @@ unsigned long long ull = std::stoull("42");
 По строке можно итерировать с помощью итераторов или диапазонного цикла for:
 
 ```c++
-for (char c : str1) {
+// Для `char` копия дешёвая; для тяжёлых типов в range-for предпочитайте const auto&
+for (const char& c : str1) {
     // Действие с символом c
 }
 ```

@@ -26,7 +26,7 @@ int main() {
 #include <array>
 
 void print_elements(std::span<int> data) {
-    for (int element : data)
+    for (const auto& element : data)
         std::cout << element << " ";
 }
 
@@ -47,7 +47,7 @@ int main() {
 ```c++
 // Функция обещает не изменять элементы.
 void print_readonly(std::span<const int> data) {
-    for (int element : data)
+    for (const auto& element : data)
         std::cout << element << " ";
     // data[0] = 5; // ОШИБКА КОМПИЛЯЦИИ
 }

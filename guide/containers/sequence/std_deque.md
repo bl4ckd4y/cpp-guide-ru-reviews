@@ -35,7 +35,7 @@ int main() {
     d.push_back(30);  // {10, 20, 30}
     d[1] = 99;        // {10, 99, 30}
 
-    for (int n : d)
+    for (const auto& n : d)
         std::cout << n << ' '; // 10 99 30
 }
 ```

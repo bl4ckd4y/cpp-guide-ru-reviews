@@ -94,6 +94,8 @@ Rvalue-ссылки позволяют создавать перегрузки �
 ```c++
 class Buffer {
 public:
+    Buffer() : data(nullptr) {}
+
     // Конструктор копирования (для lvalue)
     Buffer(const Buffer& other) {
         // Дорого: выделяет новую память и копирует данные

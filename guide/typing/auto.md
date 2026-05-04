@@ -25,9 +25,9 @@ auto it = myMap.begin();
 ```c++
 std::vector<int> numbers = {1, 2, 3, 4, 5};
 
-for (auto n : numbers) { }           // Копия
+for (auto n : numbers) { }           // Копия каждого элемента (для крупных типов — лишняя работа)
 for (auto& n : numbers) { }          // Ссылка (можно изменять)
-for (const auto& n : numbers) { }    // Константная ссылка (рекомендуется)
+for (const auto& n : numbers) { }    // Константная ссылка (рекомендуется для чтения)
 ```
 
 ### Лямбды

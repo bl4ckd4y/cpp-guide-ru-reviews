@@ -32,3 +32,7 @@ int main() {
 - `insert({key, value})`, `erase(key)`, `clear()`.
 - `find(key)`, `count(key)`, `equal_range(key)`.
 - `size()`, `empty()`.
+
+## См. также
+
+[Алгоритмы](../../algorithms.md) · [`std::unordered_map`](std_unordered_map.md) · [`std::unordered_multiset`](std_unordered_multiset.md)
