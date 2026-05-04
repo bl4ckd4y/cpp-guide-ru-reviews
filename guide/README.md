@@ -18,6 +18,7 @@
 | `concurrency/` | потоки |
 | `tools/` | компиляция, CMake, Clang |
 | `design_patterns/` | идиомы (RAII, PIMPL и др.) |
+| `career/` | ориентиры по карьере (например, [junior C++](./career/junior_cpp.md)) |
 
 ## Как дописывать статьи
 
