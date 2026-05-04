@@ -51,7 +51,7 @@ set_target_properties(MyLib PROPERTIES CXX_STANDARD 20)
 
 ## 6. Структура проекта
 
-```
+```text
 /MyProject
 ├── CMakeLists.txt          # Корневой
 ├── src/

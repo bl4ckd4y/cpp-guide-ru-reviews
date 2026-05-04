@@ -1,7 +1,9 @@
 # Руководство по C++
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Статей в guide](https://img.shields.io/badge/guide-127%20статей-informational)
+![Статей в guide](https://img.shields.io/badge/guide-103%20статей-informational)
+
+Число на бейдже — **тематические** `.md` в каталоге `guide/` (без вложенных `README.md`-оглавлений).
 
 Краткий **справочник по C++ на русском**: от контейнеров и памяти до CMake и потоков. Без навязчивого «курса с нуля» — статьи по темам, с примерами в Markdown. Удобно читать на GitHub и в редакторе. Рядом по смыслу с [cppreference](https://en.cppreference.com/w/), но короче и на русском.
 

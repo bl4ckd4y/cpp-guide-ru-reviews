@@ -163,8 +163,8 @@ delete ptr;  // Освобождает память
 
 ```c++
 int* arr = new int[10];
-for (int i = 0; i < 10; i++)
-    arr[i] = i;
+for (size_t i = 0; i < 10; ++i)
+    arr[i] = static_cast<int>(i);
 delete[] arr;
 ```
 

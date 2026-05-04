@@ -59,7 +59,7 @@ int main() {
 ```
 
 Вывод:
-```
+```text
 Hello, "World!"
 ```
 

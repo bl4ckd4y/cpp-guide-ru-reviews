@@ -45,7 +45,7 @@ int main() {
 }
 ```
 
-```
+```text
 Имя: Alice, Возраст: 30, Рост: 1.68
 Имя: Alice, Возраст: 30, Рост: 1.68
 Hello World. World, welcome to C++23!
@@ -85,7 +85,7 @@ int main() {
 }
 ```
 
-```
+```text
 |left      |
 |     right|
 |**center**|

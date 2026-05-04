@@ -125,7 +125,7 @@ std::strncat(dest.data(), src, spaceLeftForChars);
 
 Итоговый безопасный результат для `dest` — `"Hello, Wo"`, а память выглядит так:
 
-```
+```text
 'H'	'e'	'l'	'l'	'o'	','	' '	'W'	'o'	'\0'
 ```
 
