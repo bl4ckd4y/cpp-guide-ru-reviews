@@ -13,3 +13,24 @@ desktop.ini
 # Временные файлы
 *.log
 *.tmp
+
+# Сборка C++ / CMake
+build/
+cmake-build-*/
+out/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.ninja
+*.o
+*.obj
+*.exe
+*.out
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+compile_commands.json
+.cache/

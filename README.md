@@ -1,6 +1,6 @@
 # Руководство по C++
 
-Справочник по C++ на русском: статьи в Markdown, примеры внутри файлов. Удобно читать в редакторе и на GitHub.
+Справочник по C++ на русском: статьи в Markdown, примеры внутри файлов. Удобно читать в редакторе и на GitHub. Лицензия: [MIT](LICENSE). Участие: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **Структура каталогов и правила дописывания:** [guide/README.md](guide/README.md).
 
@@ -22,7 +22,7 @@
 
 **Потоки:** [iostream](./guide/strings/io_streams.md) · [строковые потоки](./guide/strings/string_streams.md) · [printf](./guide/strings/printf.md) · [format](./guide/strings/std_format.md) (C++20) · [print](./guide/strings/print.md) (C++23)
 
-**Файлы:** [ввод-вывод](./guide/strings/file_io.md) · [файловые потоки](./guide/strings/file_streams.md) · [дескрипторы](./guide/strings/custom_file_desc.md)
+**Файлы:** [`<filesystem>`](./guide/strings/file_io.md) · [файловые потоки](./guide/strings/file_streams.md) · [дескрипторы](./guide/strings/custom_file_desc.md)
 
 ### Контейнеры и алгоритмы
 
@@ -68,7 +68,7 @@
 
 ### Типизация и многопоточность
 
-[auto](./guide/typing/auto.md) · приведения: [неявное](./guide/typing/casting/implicit_casting.md) · [явное](./guide/typing/casting/explicit_casting.md) · [static_cast](./guide/typing/casting/static_cast.md) · [dynamic_cast](./guide/typing/casting/dynamic_cast.md) · [constexpr](./guide/typing/using_constexpr.md) · [consteval](./guide/typing/using_constval.md)
+[auto](./guide/typing/auto.md) · приведения: [неявное](./guide/typing/casting/implicit_casting.md) · [явное](./guide/typing/casting/explicit_casting.md) · [static_cast](./guide/typing/casting/static_cast.md) · [dynamic_cast](./guide/typing/casting/dynamic_cast.md) · [constexpr](./guide/typing/using_constexpr.md) · [consteval](./guide/typing/using_consteval.md)
 
 **Потоки:** [введение](./guide/concurrency/introduction.md) · [thread](./guide/concurrency/stl_threads/thread.md) · [async / future](./guide/concurrency/stl_threads/async_and_future.md) · [POSIX и STL](./guide/concurrency/posix_vs_stl_threads.md)
 

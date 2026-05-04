@@ -11,6 +11,7 @@
 ## Пример
 
 ```c++
+// #include <algorithm> — для std::copy
 class Buffer {
     int* data;
     size_t size;
@@ -27,13 +28,14 @@ public:
         std::copy(other.data, other.data + size, data);
     }
 
-    // 3. Оператор присваивания копированием
+    // 3. Оператор присваивания копированием (сначала new — при исключении старый буфер не теряем)
     Buffer& operator=(const Buffer& other) {
         if (this != &other) {
+            int* new_data = new int[other.size];
+            std::copy(other.data, other.data + other.size, new_data);
             delete[] data;
+            data = new_data;
             size = other.size;
-            data = new int[size];
-            std::copy(other.data, other.data + size, data);
         }
         return *this;
     }

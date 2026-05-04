@@ -85,6 +85,14 @@ public:
     // Конструктор копирования (глубокое копирование)
     MyClass(const MyClass& other) : data(new int(*other.data)) {}
 
+    MyClass& operator=(const MyClass& other) {
+        if (this == &other) return *this;
+        int* new_data = new int(*other.data);
+        delete data;
+        data = new_data;
+        return *this;
+    }
+
     ~MyClass() { delete data; }
 };
 ```
@@ -133,3 +141,7 @@ struct Point {
 Point p = {1, 2}; // Агрегатная инициализация
 Point p2{3, 4};   // То же самое
 ```
+
+## См. также
+
+[Семантика копирования и перемещения](./copy_and_move.md) · [Правило пяти](./rule_of_five.md) · [Правило нуля](./rule_of_zero.md)

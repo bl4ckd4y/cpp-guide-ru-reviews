@@ -11,7 +11,7 @@ void takeOwnership(std::unique_ptr<MyClass> ptr) {
      // 'ptr' теперь эксклюзивно владеет объектом.
 }
 
-void main() {
+int main() {
     std::unique_ptr<MyClass> myPtr = std::make_unique<MyClass>();
 
 	// Ошибка компиляции:
@@ -20,6 +20,7 @@ void main() {
 	// Правильно:
     takeOwnership(std::move(myPtr));
     // myPtr теперь nullptr
+    return 0;
 }
 ```
 
@@ -32,12 +33,13 @@ void shareOwnership(std::shared_ptr<MyClass> ptr) {
     std::cout << "Счётчик ссылок внутри функции: " << ptr.use_count() << '\n';
 }
 
-void main() {
+int main() {
     std::shared_ptr<MyClass> myPtr = std::make_shared<MyClass>();
     std::cout << "Счётчик ссылок до вызова: " << myPtr.use_count() << '\n';
 
     shareOwnership(myPtr);
     std::cout << "Счётчик ссылок после вызова: " << myPtr.use_count() << '\n';
+    return 0;
 }
 ```
 

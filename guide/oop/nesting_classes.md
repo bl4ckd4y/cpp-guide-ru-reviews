@@ -96,5 +96,13 @@ public:
     iterator end() { return iterator(nullptr); }
 
     void push_front(int val) { m_head = new Node{val, m_head}; }
+
+    ~LinkedList() {
+        while (m_head) {
+            Node* next = m_head->next;
+            delete m_head;
+            m_head = next;
+        }
+    }
 };
 ```

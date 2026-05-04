@@ -105,9 +105,12 @@ int* ptr = &x; // 'ptr' хранит адрес 'x'.
 ```
 
 ```c++
-string food = "Pizza";
-cout << food;  // Выводит значение food (Pizza)  
-cout << &food; // Выводит адрес памяти food (0x6dfed4)
+#include <iostream>
+#include <string>
+
+std::string food = "Pizza";
+std::cout << food;   // значение food (Pizza)
+std::cout << &food;  // адрес объекта в памяти (конкретное число зависит от запуска)
 ```
 
 ### 3. Оператор разыменования (`*`)

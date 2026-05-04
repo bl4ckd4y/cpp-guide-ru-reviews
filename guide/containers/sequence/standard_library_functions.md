@@ -161,3 +161,7 @@ auto result = numbers
     | std::views::transform([](int n) { return n * n; })
     | std::views::take(3);
 ```
+
+## См. также
+
+[Заголовок `<algorithm>` и обзор алгоритмов](../algorithms.md)

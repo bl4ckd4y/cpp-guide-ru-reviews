@@ -105,17 +105,22 @@ strcat(dest, src); // dest теперь "Hello, World!"
 
 Безопасная версия — `strncat`, которая добавляет указанное количество символов.
 
+В **стандарте C++** нет массивов переменной длины (VLA из C99); ниже — эквивалент с `std::array` и фиксированным размером буфера:
+
 ```c++
-size_t bufferSize = 10;
-char dest[bufferSize] = "Hello, ";
+#include <array>
+#include <cstring>
+
+constexpr std::size_t bufferSize = 10;
+std::array<char, bufferSize> dest{};
+std::strncpy(dest.data(), "Hello, ", bufferSize - 1);
+dest[bufferSize - 1] = '\0';
 const char* src = "World!";
 
-// Вычисляем, сколько места ДЕЙСТВИТЕЛЬНО доступно
-size_t currentLength = strlen(dest); // Это 7
-size_t spaceLeftForChars = bufferSize - currentLength - 1; // 10 - 7 - 1 = 2
+std::size_t currentLength = std::strlen(dest.data());
+std::size_t spaceLeftForChars = bufferSize - currentLength - 1;
 
-// Используем вычисленное число
-strncat(dest, src, spaceLeftForChars);
+std::strncat(dest.data(), src, spaceLeftForChars);
 ```
 
 Итоговый безопасный результат для `dest` — `"Hello, Wo"`, а память выглядит так:
@@ -129,6 +134,8 @@ strncat(dest, src, spaceLeftForChars);
 Эта функция сравнивает две строки лексикографически.
 
 ```c++
+#include <cstring>
+
 const char* str1 = "apple";
 const char* str2 = "apply";
 
@@ -142,6 +149,9 @@ if (strcmp(str1, str2) == 0) {
 Находит **первое вхождение** указанного символа в строке.
 
 ```c++
+#include <cstring>
+#include <iostream>
+
 const char* email = "expert@example.com";
 const char* at_symbol = strchr(email, '@');
 
@@ -154,6 +164,9 @@ if (at_symbol) {
 Находит **последнее вхождение** указанного символа в строке. Очень полезно для разбора путей к файлам.
 
 ```c++
+#include <cstring>
+#include <iostream>
+
 const char* filePath = "/usr/local/bin/myprogram";
 const char* last_slash = strrchr(filePath, '/');
 
@@ -168,6 +181,9 @@ if (last_slash) {
 Находит первое вхождение подстроки («иголки») в более длинной строке («стоге сена»).
 
 ```c++
+#include <cstring>
+#include <iostream>
+
 const char* log_entry = "[INFO]: User login successful.";
 const char* result = strstr(log_entry, "login");
 
@@ -226,6 +242,8 @@ dest += src; // Просто работает. Строка сама измен�
 
 При работе с динамическими размерами строк приходится вручную выделять и освобождать память с помощью `malloc()` и `free()` или `new` и `delete` в C++.
 
+В **новом коде на C++** обычно используют `std::string` / контейнеры STL; `malloc`/`free` ниже — иллюстрация стиля C и взаимодействия с легаси, а не рекомендуемый повседневный стиль.
+
 ```c++
 char *dynamicString = (char *)malloc(50);  // выделяем 50 байт
 if (dynamicString == NULL) {
@@ -243,13 +261,18 @@ free(dynamicString);  // не забудьте освободить память
 C-строки не имеют встроенных методов для операций вроде поиска подстроки, замены символов или других распространённых манипуляций. Приходится использовать внешние функции или писать собственные.
 
 ```c++
+#include <cstdio>
+#include <cstddef>
+#include <cstring>
+
 const char *haystack = "Hello, world!";
 const char *needle = "world";
 char *result = strstr(haystack, needle);
 if (result) {
-    printf("Подстрока найдена на позиции %ld\n", result - haystack);
+    std::printf("Подстрока найдена на позиции %td\n",
+                static_cast<std::ptrdiff_t>(result - haystack));
 } else {
-    printf("Подстрока не найдена\n");
+    std::printf("Подстрока не найдена\n");
 }
 ```
 
@@ -258,14 +281,17 @@ if (result) {
 При работе с UTF-8 (доминирующая кодировка для веба и современных систем) один видимый символ (графема) может состоять из 1–4 байтов.
 
 ```c++
+#include <cstring>
+#include <iostream>
+
 const char* s1 = "Hello";    // ASCII
 const char* s2 = "Héllö";     // UTF-8
 const char* s3 = "你好";       // UTF-8
 
 // Этот вывод удивит многих разработчиков:
-cout << "strlen(s1): " << strlen(s1) << endl; // Вывод: 5
-cout << "strlen(s2): " << strlen(s2) << endl; // Вывод: 7 (é — 2 байта, ö — 2 байта)
-cout << "strlen(s3): " << strlen(s3) << endl; // Вывод: 6 (каждый символ — 3 байта)
+std::cout << "strlen(s1): " << std::strlen(s1) << std::endl; // 5
+std::cout << "strlen(s2): " << std::strlen(s2) << std::endl; // 7 (é — 2 байта, ö — 2 байта)
+std::cout << "strlen(s3): " << std::strlen(s3) << std::endl; // 6 (каждый символ — 3 байта)
 ```
 
 ## Итоги

@@ -7,6 +7,9 @@
 `std::format` использует спецификаторы формата в фигурных скобках `{}`.
 
 ```c++
+#include <format>
+#include <string>
+
 std::string formatted = std::format("Ответ: {}.", 42);
 ```
 
@@ -124,16 +127,17 @@ int main() {
 #include <format>
 #include <iostream>
 #include <string>
+#include <string_view>
 
 struct Point {
     int x, y;
 };
 
 template <>
-struct std::formatter<Point> : std::formatter<std::string> {
+struct std::formatter<Point> : std::formatter<std::string_view> {
     auto format(Point p, format_context& ctx) const {
         std::string point_str = std::format("({}, {})", p.x, p.y);
-        return std::formatter<std::string>::format(point_str, ctx);
+        return std::formatter<std::string_view>::format(std::string_view(point_str), ctx);
     }
 };
 
@@ -156,6 +160,7 @@ int main() {
 #include <format>
 #include <iostream>
 #include <string>
+#include <string_view>
 
 class Person {
 public:
@@ -173,10 +178,10 @@ private:
 };
 
 template<>
-class std::formatter<Person> {
+struct std::formatter<Person> {
 private:
     char _presentation = 'n';
-    std::formatter<std::string> _string_formatter; 
+    std::formatter<std::string_view> _string_formatter; 
 
 public:
 	constexpr auto parse(std::format_parse_context& context) {
@@ -208,7 +213,7 @@ public:
                 break;
 		}
         
-        return _string_formatter.format(temp_str, context);
+        return _string_formatter.format(std::string_view(temp_str), context);
 	}
 };
 

@@ -43,3 +43,7 @@ int counter = 0;
 - `std::condition_variable` — условные переменные.
 - `std::atomic` — атомарные операции.
 - `std::future` / `std::promise` — асинхронные результаты.
+
+## См. также
+
+[std::thread](./stl_threads/thread.md) · [std::async и std::future](./stl_threads/async_and_future.md). Подробные статьи про `std::mutex`, `std::condition_variable` и `std::atomic` в этом репозитории пока не вынесены — см. [cppreference: thread support library](https://en.cppreference.com/w/cpp/thread).

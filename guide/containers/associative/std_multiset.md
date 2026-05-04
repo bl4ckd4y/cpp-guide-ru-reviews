@@ -22,7 +22,7 @@ int main() {
     ms.insert(3); // Дубликат — допускается!
     ms.insert(2);
 
-    for (auto x : ms)
+    for (const auto& x : ms)
         std::cout << x << ' '; // 1 2 3 3
 
     std::cout << "Количество троек: " << ms.count(3); // 2

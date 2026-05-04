@@ -23,7 +23,7 @@ int main() {
     s.insert(4);
     s.insert(1); // Дубликат — игнорируется
 
-    for (auto x : s)
+    for (const auto& x : s)
         std::cout << x << ' '; // 1 3 4
 
     if (s.find(2) == s.end())

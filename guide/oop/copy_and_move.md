@@ -25,15 +25,15 @@ public:
 ### Оператор присваивания копированием
 
 ```c++
+// #include <algorithm> для std::copy
 Buffer& operator=(const Buffer& other) {
-    if (this == &other) return *this; // Защита от самоприсваивания
-    
-    delete[] data; // Освободить старую память
-    
+    if (this == &other) return *this;
+
+    int* new_data = new int[other.size];
+    std::copy(other.data, other.data + other.size, new_data);
+    delete[] data;
+    data = new_data;
     size = other.size;
-    data = new int[size];
-    std::copy(other.data, other.data + size, data);
-    
     return *this;
 }
 ```

@@ -22,7 +22,7 @@ int main() {
     us.insert(4);
     us.insert(1); // Дубликат — игнорируется
 
-    for (auto x : us)
+    for (const auto& x : us)
         std::cout << x << ' '; // Порядок не гарантирован
 
     if (us.count(3))
